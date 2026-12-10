@@ -9,6 +9,7 @@ AI skill library (.zip), case.spec.json. Nothing is tenant-tested; all content i
 import argparse, csv, glob, html, io, json, os, re, sys, zipfile
 sys.path.insert(0, os.path.dirname(__file__))
 from fi_content import *
+import fi_inspire as INS
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 HR_REPO = os.environ.get("HR_REPO", "/home/claude/learning-township")
@@ -234,7 +235,7 @@ def build_page(S, key, hr, P, R, US, T, U, PR, skills, prefix_dir):
     pre = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>", pre, 1, re.S)
     pre = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(hr["company"])} (fictional): {X.NARR["meta"] if X else "customer-engagement architecture on"} {e(prod)} and {len(R)} business requirements for the {CODE} {S["sector"]} Ultimate Bootcamp.">', pre, 1)
     pre = pre.replace("SuccessLabs HR02", "SuccessLabs " + CODE)
-    pre = pre.replace("</head>", FONT + "</head>", 1)
+    pre = pre.replace("</head>", FONT + INS.HEAD + "</head>", 1)
     pre = re.sub(r'<nav class="sla-hrnav" aria-label="HR navigation">.*?</nav>', '<nav class="sla-hrnav" aria-label="Finance navigation"><a href="../../../../../index.html">← Finance Hub</a><a href="../../../../sectoral-case-studies/index.html">All sectors</a></nav>', pre, count=1, flags=re.S)
     pre = re.sub(r'<div class="ev">HR02\w* · [^<]*</div>', f'<div class="ev">{CODE} · {e(S["sector"])} · Ultimate Bootcamp</div>', pre, 1)
     pre = re.sub(r'<p class="sla-hq">.*?</p>', f'<p class="sla-hq">“{e(S["quotes"][0])}”</p>', pre, 1, re.S)
@@ -362,7 +363,10 @@ def build_page(S, key, hr, P, R, US, T, U, PR, skills, prefix_dir):
             + "".join(f'<li><a href="{u}" rel="noopener">{e(n)}</a></li>' for n, u in SOURCES)
             + '</ul></section></main>')
     s = S["soft"]
-    footer = re.sub(r"<footer>.*?<div class=\"sla-soft\">.*?</div></footer>", lambda m: (f'<footer>{e(S["short"])} is fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.<div class="sla-soft"><div><b>Affirmation</b>{e(s[0])}</div><div><b>Visualization</b>{e(s[1])}</div><div><b>Gratitude</b>{e(s[2])}</div><div><b>Intention</b>{e(s[3])}</div></div></footer>'), post, 1, re.S)
+    keys = [skey(k) for k in SECTORS]
+    off = 2 + (keys.index(skey(key)) if skey(key) in keys else 0)
+    footer = re.sub(r"<footer>.*?<div class=\"sla-soft\">.*?</div></div></footer>", lambda m: (f'<footer>{INS.verse(off)}{INS.soft(s[3], s[0], s[1], s[2])}<p class="sla-fine">{e(S["short"])} is fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.</p></footer>'), post, 1, re.S)
+    footer = footer.replace('"” — SuccessLabs Academy"', '"” — ' + INS.FN + '"').replace("</body>", INS.JS + "</body>", 1)
     D = json.dumps({"l": S["quote_l"], "s": S["quotes"], "t": X.NARR["quote_t"] if X else ["Ask before you send.", "Fewer, better messages.", "Measure trust as well as clicks.", "Consent travels with the contact.", "A good journey helps the customer first."]}, ensure_ascii=False)
     footer = re.sub(r"var D=\{.*?\},el=document", lambda m: "var D=" + D + ",el=document", footer, 1, re.S)
     page = pre + '<main id="main">' + hero + level_section(S, key) + ctx + story + arch + fit + reqs + lime + delivery + res + nxt + biz + srcs + footer

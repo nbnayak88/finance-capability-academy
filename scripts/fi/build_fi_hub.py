@@ -7,11 +7,13 @@ import build_fi_case as B
 import fi_inspire as INS
 e = html.escape
 t = open(glob.glob(os.path.join(B.HR_ROOT, "sectoral-case-studies", "index.html"))[0], encoding="utf-8").read()
+t = re.sub(r'<style id="sla-inspire">.*?</style>|<link[^>]*Noto\+Sans\+Devanagari[^>]*>|<script id="sla-verse-js">.*?</script>|<script id="sla-lq-js">.*?</script>', "", t, flags=re.S)
 pre = t[: t.index('<main id="main">')]
 post = t[t.index("<footer>"):]
 prod = B.ST[4]; CODE = B.CODE
+HQ = getattr(B.X, 'HUB_QUOTES', INS.HUB_QUOTES)
 pre = pre.replace("</head>", B.FONT + INS.HEAD + "</head>", 1)
-pre = re.sub(r'<p class="sla-hq">.*?</p>', '<p class="sla-hq">“' + e(INS.HUB_QUOTES[0]) + '”</p>', pre, 1, flags=re.S)
+pre = re.sub(r'<p class="sla-hq">.*?</p>', '<p class="sla-hq">“' + e(HQ[0]) + '”</p>', pre, 1, flags=re.S)
 pre = re.sub(r"<title>.*?</title>", f"<title>All sectoral case studies | {e(prod)} | SuccessLabs Academy</title>", pre, 1, flags=re.S)
 pre = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="Hub of 11 World of Work sector case studies for {CODE}, {e(B.ST[3])}, on {e(prod)}.">', pre, 1)
 pre = re.sub(r'<nav class="sla-hrnav" aria-label="HR navigation">.*?</nav>', '<nav class="sla-hrnav" aria-label="Finance navigation"><a href="../../index.html">← Finance Hub</a></nav>', pre, count=1, flags=re.S)
@@ -39,8 +41,8 @@ hero = (f'<main id="main"><section class="hero"><h1>All sectoral case studies<br
         '<div class="tags"><span>11 sectors</span><span>11 cases</span><span>Stream-specific and AI-driven personas</span><span>Mapped to LIME 12</span><span>Proposed, not tenant-tested</span></div></details></section>'
         + lvblock + f'<div class="grid">{cards}</div></main>')
 lv = ""
-foot = re.sub(r"<footer>.*?</footer>", lambda m: '<footer>' + INS.verse(1) + INS.soft(*INS.HUB_RITUAL) + '<p class="sla-fine">All enterprises are fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.</p></footer>', post, 1, flags=re.S)
-foot = re.sub(r'"s": \[.*?\], "t": \[.*?\]', lambda m: '"s": ' + json.dumps(INS.HUB_QUOTES) + ', "t": ' + json.dumps(INS.HUB_TAILS), foot, 1, flags=re.S)
+foot = re.sub(r"<footer>.*?</footer>", lambda m: '<footer>' + INS.verse(1) + INS.soft(*getattr(B.X, 'HUB_RITUAL', INS.HUB_RITUAL)) + '<p class="sla-fine">All enterprises are fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.</p></footer>', post, 1, flags=re.S)
+foot = re.sub(r'"s": \[.*?\], "t": \[.*?\]', lambda m: '"s": ' + json.dumps(HQ) + ', "t": ' + json.dumps(INS.HUB_TAILS), foot, 1, flags=re.S)
 foot = foot.replace('"” — SuccessLabs Academy"', '"” — ' + INS.FN + '"').replace('</body>', INS.JS + '</body>', 1)
 foot = re.sub(r'"l": "[^"]*"', '"l": "Finance · Case studies"', foot, 1)
 out = os.path.join(B.FI_ROOT, "sectoral-case-studies")

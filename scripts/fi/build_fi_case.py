@@ -56,7 +56,7 @@ def load_hr(sector_key):
     ctx = re.search(r'<section class="article" id="context">(.*?)</section>', t, re.S).group(1)
     lead = re.search(r'<p class="lead">(.*?)</p>', ctx).group(1)
     rows = [(a, b) for a, b in re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", ctx) if a in ("Scale", "Mix", "Assets", "Network", "Landscape", "Scope", "Founding")]
-    lead = re.sub(r"hiring architecture", "financial-close architecture", lead)
+    lead = re.sub(r"hiring architecture", X.NARR.get("arch_kind", "financial-close architecture"), lead)
     lead = re.sub(r"\brecruiting\b", "finance", lead, flags=re.I)
     lead = re.sub(r"\bhiring\b", "finance", lead, flags=re.I)
     rows = [(a, re.sub(r"HR02\w*", "the HR series", re.sub(r"\b(recruiting|hiring)\b", "finance", b, flags=re.I))) for a, b in rows]
@@ -228,6 +228,7 @@ def level_section(S, sector_key):
 
 def build_page(S, key, hr, P, R, US, T, U, PR, skills, prefix_dir):
     t = hr["html"]
+    t = re.sub(r'<style id="sla-inspire">.*?</style>|<link[^>]*Noto\+Sans\+Devanagari[^>]*>|<script id="sla-verse-js">.*?</script>|<script id="sla-lq-js">.*?</script>', "", t, flags=re.S)
     pre = t[: t.index('<main id="main">')]
     post = t[t.index("<footer>"):]
     prod = ST[4]
@@ -365,7 +366,7 @@ def build_page(S, key, hr, P, R, US, T, U, PR, skills, prefix_dir):
     s = S["soft"]
     keys = [skey(k) for k in SECTORS]
     off = 2 + (keys.index(skey(key)) if skey(key) in keys else 0)
-    footer = re.sub(r"<footer>.*?<div class=\"sla-soft\">.*?</div></div></footer>", lambda m: (f'<footer>{INS.verse(off)}{INS.soft(s[3], s[0], s[1], s[2])}<p class="sla-fine">{e(S["short"])} is fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.</p></footer>'), post, 1, re.S)
+    footer = re.sub(r"<footer>.*?</footer>", lambda m: (f'<footer>{INS.verse(off)}{INS.soft(s[3], s[0], s[1], s[2])}<p class="sla-fine">{e(S["short"])} is fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.</p></footer>'), post, 1, re.S)
     footer = footer.replace('"” — SuccessLabs Academy"', '"” — ' + INS.FN + '"').replace("</body>", INS.JS + "</body>", 1)
     D = json.dumps({"l": S["quote_l"], "s": S["quotes"], "t": X.NARR["quote_t"] if X else ["Ask before you send.", "Fewer, better messages.", "Measure trust as well as clicks.", "Consent travels with the contact.", "A good journey helps the customer first."]}, ensure_ascii=False)
     footer = re.sub(r"var D=\{.*?\},el=document", lambda m: "var D=" + D + ",el=document", footer, 1, re.S)
@@ -477,6 +478,9 @@ def main():
     for key, S in SECTORS.items():
         if a.only and skey(key) != a.only:
             continue
+        S = dict(S)
+        S.update(getattr(X, "SDEF", {}))
+        S.update(getattr(X, "SEC", {}).get(S["sector"], {}))
         hr = load_hr(key)
         key = skey(key)
         P = build_personas(S, hr)

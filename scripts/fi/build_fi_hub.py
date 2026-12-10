@@ -39,7 +39,7 @@ hero = (f'<main id="main"><section class="hero"><h1>All sectoral case studies<br
         '<div class="tags"><span>11 sectors</span><span>11 cases</span><span>Stream-specific and AI-driven personas</span><span>Mapped to LIME 12</span><span>Proposed, not tenant-tested</span></div></details></section>'
         + lvblock + f'<div class="grid">{cards}</div></main>')
 lv = ""
-foot = re.sub(r"<footer>.*?</div></footer>", lambda m: '<footer>' + INS.verse(1) + INS.soft(*INS.HUB_RITUAL) + '<p class="sla-fine">All enterprises are fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.</p></footer>', post, 1, flags=re.S)
+foot = re.sub(r"<footer>.*?</footer>", lambda m: '<footer>' + INS.verse(1) + INS.soft(*INS.HUB_RITUAL) + '<p class="sla-fine">All enterprises are fictional. Illustrative learning architecture, not a live SAP product. © SuccessLabs Academy.</p></footer>', post, 1, flags=re.S)
 foot = re.sub(r'"s": \[.*?\], "t": \[.*?\]', lambda m: '"s": ' + json.dumps(INS.HUB_QUOTES) + ', "t": ' + json.dumps(INS.HUB_TAILS), foot, 1, flags=re.S)
 foot = foot.replace('"” — SuccessLabs Academy"', '"” — ' + INS.FN + '"').replace('</body>', INS.JS + '</body>', 1)
 foot = re.sub(r'"l": "[^"]*"', '"l": "Finance · Case studies"', foot, 1)
@@ -51,3 +51,5 @@ for bad in ["smartrecruiters", "hiring", "hire fairly", "candidate", "hr02", "ta
     assert bad not in low, bad
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 print("hub built", len(page))
+import subprocess, sys as _s
+subprocess.run([_s.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hubcover.py"), os.path.join(out, "index.html")], check=True)

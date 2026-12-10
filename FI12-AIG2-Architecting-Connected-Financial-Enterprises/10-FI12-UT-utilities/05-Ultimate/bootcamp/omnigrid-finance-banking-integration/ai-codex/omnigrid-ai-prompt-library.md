@@ -1,0 +1,650 @@
+# OmniGrid AI prompt library (FI12)
+Illustrative baseline. Every output is reviewed by a named human. Not tenant-tested.
+
+## AIU-OGU-01 Interface Error Watcher (Monitor)
+
+Owner: Integration Support Analyst (OGU-R08). Watches all finance interfaces and alerts owners to failures.
+
+### PR-OGU-001 Explain
+
+```
+Role: you assist the Integration Support Analyst at OmniGrid. Use case: Interface Error Watcher (AIU-OGU-01). Explain in plain words what this use case does for renewable generation entities, and list what it must never do.
+```
+
+Guardrail: Never: resend a message. Alerts only.
+
+Human check: Integration Support Analyst reviews the output before any use.
+
+### PR-OGU-002 Draft
+
+```
+Role: you assist the Integration Support Analyst at OmniGrid. Use case: Interface Error Watcher (AIU-OGU-01). Using only the approved inputs below, draft the output for water and environmental services entities for the regulatory data submission. Mark anything you are unsure of.
+```
+
+Guardrail: Never: resend a message. Alerts only.
+
+Human check: Integration Support Analyst reviews the output before any use.
+
+### PR-OGU-003 Check
+
+```
+Role: you assist the Integration Support Analyst at OmniGrid. Use case: Interface Error Watcher (AIU-OGU-01). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: resend a message. Alerts only.
+
+Human check: Integration Support Analyst reviews the output before any use.
+
+### PR-OGU-004 Explain a result
+
+```
+Role: you assist the Integration Support Analyst at OmniGrid. Use case: Interface Error Watcher (AIU-OGU-01). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: resend a message. Alerts only.
+
+Human check: Integration Support Analyst reviews the output before any use.
+
+### PR-OGU-005 Escalate
+
+```
+Role: you assist the Integration Support Analyst at OmniGrid. Use case: Interface Error Watcher (AIU-OGU-01). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: resend a message. Alerts only.
+
+Human check: Integration Support Analyst reviews the output before any use.
+
+## AIU-OGU-02 Error Cause Explainer (Recommend)
+
+Owner: AI Error Triage Reviewer (OGU-A03). Reads error logs and suggests the likely cause and fix.
+
+### PR-OGU-006 Explain
+
+```
+Role: you assist the AI Error Triage Reviewer at OmniGrid. Use case: Error Cause Explainer (AIU-OGU-02). Explain in plain words what this use case does for regulated electricity and gas network entities, and list what it must never do.
+```
+
+Guardrail: Never: change a mapping. The analyst decides.
+
+Human check: AI Error Triage Reviewer reviews the output before any use.
+
+### PR-OGU-007 Draft
+
+```
+Role: you assist the AI Error Triage Reviewer at OmniGrid. Use case: Error Cause Explainer (AIU-OGU-02). Using only the approved inputs below, draft the output for renewable generation entities for the energy market settlement interface. Mark anything you are unsure of.
+```
+
+Guardrail: Never: change a mapping. The analyst decides.
+
+Human check: AI Error Triage Reviewer reviews the output before any use.
+
+### PR-OGU-008 Check
+
+```
+Role: you assist the AI Error Triage Reviewer at OmniGrid. Use case: Error Cause Explainer (AIU-OGU-02). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: change a mapping. The analyst decides.
+
+Human check: AI Error Triage Reviewer reviews the output before any use.
+
+### PR-OGU-009 Explain a result
+
+```
+Role: you assist the AI Error Triage Reviewer at OmniGrid. Use case: Error Cause Explainer (AIU-OGU-02). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: change a mapping. The analyst decides.
+
+Human check: AI Error Triage Reviewer reviews the output before any use.
+
+### PR-OGU-010 Escalate
+
+```
+Role: you assist the AI Error Triage Reviewer at OmniGrid. Use case: Error Cause Explainer (AIU-OGU-02). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: change a mapping. The analyst decides.
+
+Human check: AI Error Triage Reviewer reviews the output before any use.
+
+## AIU-OGU-03 Bank Rejection Reader (Recommend)
+
+Owner: Bank Connectivity Lead (OGU-R03). Reads bank rejection codes and explains them in plain words.
+
+### PR-OGU-011 Explain
+
+```
+Role: you assist the Bank Connectivity Lead at OmniGrid. Use case: Bank Rejection Reader (AIU-OGU-03). Explain in plain words what this use case does for water and environmental services entities, and list what it must never do.
+```
+
+Guardrail: Never: resend a payment. The lead resends after approval.
+
+Human check: Bank Connectivity Lead reviews the output before any use.
+
+### PR-OGU-012 Draft
+
+```
+Role: you assist the Bank Connectivity Lead at OmniGrid. Use case: Bank Rejection Reader (AIU-OGU-03). Using only the approved inputs below, draft the output for regulated electricity and gas network entities for the meter-to-cash feed. Mark anything you are unsure of.
+```
+
+Guardrail: Never: resend a payment. The lead resends after approval.
+
+Human check: Bank Connectivity Lead reviews the output before any use.
+
+### PR-OGU-013 Check
+
+```
+Role: you assist the Bank Connectivity Lead at OmniGrid. Use case: Bank Rejection Reader (AIU-OGU-03). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: resend a payment. The lead resends after approval.
+
+Human check: Bank Connectivity Lead reviews the output before any use.
+
+### PR-OGU-014 Explain a result
+
+```
+Role: you assist the Bank Connectivity Lead at OmniGrid. Use case: Bank Rejection Reader (AIU-OGU-03). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: resend a payment. The lead resends after approval.
+
+Human check: Bank Connectivity Lead reviews the output before any use.
+
+### PR-OGU-015 Escalate
+
+```
+Role: you assist the Bank Connectivity Lead at OmniGrid. Use case: Bank Rejection Reader (AIU-OGU-03). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: resend a payment. The lead resends after approval.
+
+Human check: Bank Connectivity Lead reviews the output before any use.
+
+## AIU-OGU-04 Mapping Suggestion Assistant (Draft)
+
+Owner: AI Mapping Assistant Steward (OGU-A02). Suggests field mappings between formats for a developer to check.
+
+### PR-OGU-016 Explain
+
+```
+Role: you assist the AI Mapping Assistant Steward at OmniGrid. Use case: Mapping Suggestion Assistant (AIU-OGU-04). Explain in plain words what this use case does for renewable generation entities, and list what it must never do.
+```
+
+Guardrail: Never: deploy a mapping. A developer tests and approves.
+
+Human check: AI Mapping Assistant Steward reviews the output before any use.
+
+### PR-OGU-017 Draft
+
+```
+Role: you assist the AI Mapping Assistant Steward at OmniGrid. Use case: Mapping Suggestion Assistant (AIU-OGU-04). Using only the approved inputs below, draft the output for water and environmental services entities for the regulatory data submission. Mark anything you are unsure of.
+```
+
+Guardrail: Never: deploy a mapping. A developer tests and approves.
+
+Human check: AI Mapping Assistant Steward reviews the output before any use.
+
+### PR-OGU-018 Check
+
+```
+Role: you assist the AI Mapping Assistant Steward at OmniGrid. Use case: Mapping Suggestion Assistant (AIU-OGU-04). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: deploy a mapping. A developer tests and approves.
+
+Human check: AI Mapping Assistant Steward reviews the output before any use.
+
+### PR-OGU-019 Explain a result
+
+```
+Role: you assist the AI Mapping Assistant Steward at OmniGrid. Use case: Mapping Suggestion Assistant (AIU-OGU-04). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: deploy a mapping. A developer tests and approves.
+
+Human check: AI Mapping Assistant Steward reviews the output before any use.
+
+### PR-OGU-020 Escalate
+
+```
+Role: you assist the AI Mapping Assistant Steward at OmniGrid. Use case: Mapping Suggestion Assistant (AIU-OGU-04). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: deploy a mapping. A developer tests and approves.
+
+Human check: AI Mapping Assistant Steward reviews the output before any use.
+
+## AIU-OGU-05 Replication Gap Finder (Monitor)
+
+Owner: Master Data Governance Lead (OGU-R06). Finds master data records that differ between systems.
+
+### PR-OGU-021 Explain
+
+```
+Role: you assist the Master Data Governance Lead at OmniGrid. Use case: Replication Gap Finder (AIU-OGU-05). Explain in plain words what this use case does for regulated electricity and gas network entities, and list what it must never do.
+```
+
+Guardrail: Never: change master data. Reports only.
+
+Human check: Master Data Governance Lead reviews the output before any use.
+
+### PR-OGU-022 Draft
+
+```
+Role: you assist the Master Data Governance Lead at OmniGrid. Use case: Replication Gap Finder (AIU-OGU-05). Using only the approved inputs below, draft the output for renewable generation entities for the energy market settlement interface. Mark anything you are unsure of.
+```
+
+Guardrail: Never: change master data. Reports only.
+
+Human check: Master Data Governance Lead reviews the output before any use.
+
+### PR-OGU-023 Check
+
+```
+Role: you assist the Master Data Governance Lead at OmniGrid. Use case: Replication Gap Finder (AIU-OGU-05). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: change master data. Reports only.
+
+Human check: Master Data Governance Lead reviews the output before any use.
+
+### PR-OGU-024 Explain a result
+
+```
+Role: you assist the Master Data Governance Lead at OmniGrid. Use case: Replication Gap Finder (AIU-OGU-05). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: change master data. Reports only.
+
+Human check: Master Data Governance Lead reviews the output before any use.
+
+### PR-OGU-025 Escalate
+
+```
+Role: you assist the Master Data Governance Lead at OmniGrid. Use case: Replication Gap Finder (AIU-OGU-05). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: change master data. Reports only.
+
+Human check: Master Data Governance Lead reviews the output before any use.
+
+## AIU-OGU-06 Certificate Expiry Watcher (Monitor)
+
+Owner: Information Security Lead (OGU-R10). Warns before certificates and keys expire.
+
+### PR-OGU-026 Explain
+
+```
+Role: you assist the Information Security Lead at OmniGrid. Use case: Certificate Expiry Watcher (AIU-OGU-06). Explain in plain words what this use case does for water and environmental services entities, and list what it must never do.
+```
+
+Guardrail: Never: renew a certificate. Alerts only.
+
+Human check: Information Security Lead reviews the output before any use.
+
+### PR-OGU-027 Draft
+
+```
+Role: you assist the Information Security Lead at OmniGrid. Use case: Certificate Expiry Watcher (AIU-OGU-06). Using only the approved inputs below, draft the output for regulated electricity and gas network entities for the meter-to-cash feed. Mark anything you are unsure of.
+```
+
+Guardrail: Never: renew a certificate. Alerts only.
+
+Human check: Information Security Lead reviews the output before any use.
+
+### PR-OGU-028 Check
+
+```
+Role: you assist the Information Security Lead at OmniGrid. Use case: Certificate Expiry Watcher (AIU-OGU-06). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: renew a certificate. Alerts only.
+
+Human check: Information Security Lead reviews the output before any use.
+
+### PR-OGU-029 Explain a result
+
+```
+Role: you assist the Information Security Lead at OmniGrid. Use case: Certificate Expiry Watcher (AIU-OGU-06). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: renew a certificate. Alerts only.
+
+Human check: Information Security Lead reviews the output before any use.
+
+### PR-OGU-030 Escalate
+
+```
+Role: you assist the Information Security Lead at OmniGrid. Use case: Certificate Expiry Watcher (AIU-OGU-06). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: renew a certificate. Alerts only.
+
+Human check: Information Security Lead reviews the output before any use.
+
+## AIU-OGU-07 Volume Anomaly Detector (Monitor)
+
+Owner: AI Integration Monitoring Owner (OGU-A01). Flags unusual message volumes or timing that may signal a problem.
+
+### PR-OGU-031 Explain
+
+```
+Role: you assist the AI Integration Monitoring Owner at OmniGrid. Use case: Volume Anomaly Detector (AIU-OGU-07). Explain in plain words what this use case does for renewable generation entities, and list what it must never do.
+```
+
+Guardrail: Never: stop an interface. Alerts only.
+
+Human check: AI Integration Monitoring Owner reviews the output before any use.
+
+### PR-OGU-032 Draft
+
+```
+Role: you assist the AI Integration Monitoring Owner at OmniGrid. Use case: Volume Anomaly Detector (AIU-OGU-07). Using only the approved inputs below, draft the output for water and environmental services entities for the regulatory data submission. Mark anything you are unsure of.
+```
+
+Guardrail: Never: stop an interface. Alerts only.
+
+Human check: AI Integration Monitoring Owner reviews the output before any use.
+
+### PR-OGU-033 Check
+
+```
+Role: you assist the AI Integration Monitoring Owner at OmniGrid. Use case: Volume Anomaly Detector (AIU-OGU-07). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: stop an interface. Alerts only.
+
+Human check: AI Integration Monitoring Owner reviews the output before any use.
+
+### PR-OGU-034 Explain a result
+
+```
+Role: you assist the AI Integration Monitoring Owner at OmniGrid. Use case: Volume Anomaly Detector (AIU-OGU-07). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: stop an interface. Alerts only.
+
+Human check: AI Integration Monitoring Owner reviews the output before any use.
+
+### PR-OGU-035 Escalate
+
+```
+Role: you assist the AI Integration Monitoring Owner at OmniGrid. Use case: Volume Anomaly Detector (AIU-OGU-07). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: stop an interface. Alerts only.
+
+Human check: AI Integration Monitoring Owner reviews the output before any use.
+
+## AIU-OGU-08 Partner Document Checker (Monitor)
+
+Owner: E-Invoicing Lead (OGU-R05). Checks partner documents against formats and business rules.
+
+### PR-OGU-036 Explain
+
+```
+Role: you assist the E-Invoicing Lead at OmniGrid. Use case: Partner Document Checker (AIU-OGU-08). Explain in plain words what this use case does for regulated electricity and gas network entities, and list what it must never do.
+```
+
+Guardrail: Never: reject a document. Reports only.
+
+Human check: E-Invoicing Lead reviews the output before any use.
+
+### PR-OGU-037 Draft
+
+```
+Role: you assist the E-Invoicing Lead at OmniGrid. Use case: Partner Document Checker (AIU-OGU-08). Using only the approved inputs below, draft the output for renewable generation entities for the energy market settlement interface. Mark anything you are unsure of.
+```
+
+Guardrail: Never: reject a document. Reports only.
+
+Human check: E-Invoicing Lead reviews the output before any use.
+
+### PR-OGU-038 Check
+
+```
+Role: you assist the E-Invoicing Lead at OmniGrid. Use case: Partner Document Checker (AIU-OGU-08). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: reject a document. Reports only.
+
+Human check: E-Invoicing Lead reviews the output before any use.
+
+### PR-OGU-039 Explain a result
+
+```
+Role: you assist the E-Invoicing Lead at OmniGrid. Use case: Partner Document Checker (AIU-OGU-08). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: reject a document. Reports only.
+
+Human check: E-Invoicing Lead reviews the output before any use.
+
+### PR-OGU-040 Escalate
+
+```
+Role: you assist the E-Invoicing Lead at OmniGrid. Use case: Partner Document Checker (AIU-OGU-08). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: reject a document. Reports only.
+
+Human check: E-Invoicing Lead reviews the output before any use.
+
+## AIU-OGU-09 API Usage Analyst (Recommend)
+
+Owner: API Product Owner (OGU-R07). Reports API use and suggests which old versions can be retired.
+
+### PR-OGU-041 Explain
+
+```
+Role: you assist the API Product Owner at OmniGrid. Use case: API Usage Analyst (AIU-OGU-09). Explain in plain words what this use case does for water and environmental services entities, and list what it must never do.
+```
+
+Guardrail: Never: retire an api. The owner decides.
+
+Human check: API Product Owner reviews the output before any use.
+
+### PR-OGU-042 Draft
+
+```
+Role: you assist the API Product Owner at OmniGrid. Use case: API Usage Analyst (AIU-OGU-09). Using only the approved inputs below, draft the output for regulated electricity and gas network entities for the meter-to-cash feed. Mark anything you are unsure of.
+```
+
+Guardrail: Never: retire an api. The owner decides.
+
+Human check: API Product Owner reviews the output before any use.
+
+### PR-OGU-043 Check
+
+```
+Role: you assist the API Product Owner at OmniGrid. Use case: API Usage Analyst (AIU-OGU-09). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: retire an api. The owner decides.
+
+Human check: API Product Owner reviews the output before any use.
+
+### PR-OGU-044 Explain a result
+
+```
+Role: you assist the API Product Owner at OmniGrid. Use case: API Usage Analyst (AIU-OGU-09). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: retire an api. The owner decides.
+
+Human check: API Product Owner reviews the output before any use.
+
+### PR-OGU-045 Escalate
+
+```
+Role: you assist the API Product Owner at OmniGrid. Use case: API Usage Analyst (AIU-OGU-09). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: retire an api. The owner decides.
+
+Human check: API Product Owner reviews the output before any use.
+
+## AIU-OGU-10 Intercompany Difference Router (Recommend)
+
+Owner: Intercompany Process Owner (OGU-R04). Groups intercompany differences by cause and routes them to owners.
+
+### PR-OGU-046 Explain
+
+```
+Role: you assist the Intercompany Process Owner at OmniGrid. Use case: Intercompany Difference Router (AIU-OGU-10). Explain in plain words what this use case does for renewable generation entities, and list what it must never do.
+```
+
+Guardrail: Never: post an adjustment. Owners decide.
+
+Human check: Intercompany Process Owner reviews the output before any use.
+
+### PR-OGU-047 Draft
+
+```
+Role: you assist the Intercompany Process Owner at OmniGrid. Use case: Intercompany Difference Router (AIU-OGU-10). Using only the approved inputs below, draft the output for water and environmental services entities for the regulatory data submission. Mark anything you are unsure of.
+```
+
+Guardrail: Never: post an adjustment. Owners decide.
+
+Human check: Intercompany Process Owner reviews the output before any use.
+
+### PR-OGU-048 Check
+
+```
+Role: you assist the Intercompany Process Owner at OmniGrid. Use case: Intercompany Difference Router (AIU-OGU-10). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: post an adjustment. Owners decide.
+
+Human check: Intercompany Process Owner reviews the output before any use.
+
+### PR-OGU-049 Explain a result
+
+```
+Role: you assist the Intercompany Process Owner at OmniGrid. Use case: Intercompany Difference Router (AIU-OGU-10). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: post an adjustment. Owners decide.
+
+Human check: Intercompany Process Owner reviews the output before any use.
+
+### PR-OGU-050 Escalate
+
+```
+Role: you assist the Intercompany Process Owner at OmniGrid. Use case: Intercompany Difference Router (AIU-OGU-10). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: post an adjustment. Owners decide.
+
+Human check: Intercompany Process Owner reviews the output before any use.
+
+## AIU-OGU-11 Integration Measures Narrator (Draft)
+
+Owner: Head of Finance Systems (OGU-R01). Drafts a reading of errors, recovery and straight-through rates, labelling scenario and measured figures.
+
+### PR-OGU-051 Explain
+
+```
+Role: you assist the Head of Finance Systems at OmniGrid. Use case: Integration Measures Narrator (AIU-OGU-11). Explain in plain words what this use case does for regulated electricity and gas network entities, and list what it must never do.
+```
+
+Guardrail: Never: publish figures without review. Uses supplied figures only; a person checks before use.
+
+Human check: Head of Finance Systems reviews the output before any use.
+
+### PR-OGU-052 Draft
+
+```
+Role: you assist the Head of Finance Systems at OmniGrid. Use case: Integration Measures Narrator (AIU-OGU-11). Using only the approved inputs below, draft the output for renewable generation entities for the energy market settlement interface. Mark anything you are unsure of.
+```
+
+Guardrail: Never: publish figures without review. Uses supplied figures only; a person checks before use.
+
+Human check: Head of Finance Systems reviews the output before any use.
+
+### PR-OGU-053 Check
+
+```
+Role: you assist the Head of Finance Systems at OmniGrid. Use case: Integration Measures Narrator (AIU-OGU-11). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: publish figures without review. Uses supplied figures only; a person checks before use.
+
+Human check: Head of Finance Systems reviews the output before any use.
+
+### PR-OGU-054 Explain a result
+
+```
+Role: you assist the Head of Finance Systems at OmniGrid. Use case: Integration Measures Narrator (AIU-OGU-11). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: publish figures without review. Uses supplied figures only; a person checks before use.
+
+Human check: Head of Finance Systems reviews the output before any use.
+
+### PR-OGU-055 Escalate
+
+```
+Role: you assist the Head of Finance Systems at OmniGrid. Use case: Integration Measures Narrator (AIU-OGU-11). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: publish figures without review. Uses supplied figures only; a person checks before use.
+
+Human check: Head of Finance Systems reviews the output before any use.
+
+## AIU-OGU-12 Partner Fairness Auditor (Monitor)
+
+Owner: Responsible AI and Fairness Auditor (OGU-A04). Checks whether checks and rejections hit some partners more than the data supports.
+
+### PR-OGU-056 Explain
+
+```
+Role: you assist the Responsible AI and Fairness Auditor at OmniGrid. Use case: Partner Fairness Auditor (AIU-OGU-12). Explain in plain words what this use case does for water and environmental services entities, and list what it must never do.
+```
+
+Guardrail: Never: change a rule. Reports to the owner; never edits rules.
+
+Human check: Responsible AI and Fairness Auditor reviews the output before any use.
+
+### PR-OGU-057 Draft
+
+```
+Role: you assist the Responsible AI and Fairness Auditor at OmniGrid. Use case: Partner Fairness Auditor (AIU-OGU-12). Using only the approved inputs below, draft the output for regulated electricity and gas network entities for the meter-to-cash feed. Mark anything you are unsure of.
+```
+
+Guardrail: Never: change a rule. Reports to the owner; never edits rules.
+
+Human check: Responsible AI and Fairness Auditor reviews the output before any use.
+
+### PR-OGU-058 Check
+
+```
+Role: you assist the Responsible AI and Fairness Auditor at OmniGrid. Use case: Partner Fairness Auditor (AIU-OGU-12). Check the draft below against energy market rules, regulatory submission rules and ring-fencing rules. List each problem with the line it affects.
+```
+
+Guardrail: Never: change a rule. Reports to the owner; never edits rules.
+
+Human check: Responsible AI and Fairness Auditor reviews the output before any use.
+
+### PR-OGU-059 Explain a result
+
+```
+Role: you assist the Responsible AI and Fairness Auditor at OmniGrid. Use case: Partner Fairness Auditor (AIU-OGU-12). Explain this result in two short paragraphs for a finance leader. Say what is measured and what is estimated.
+```
+
+Guardrail: Never: change a rule. Reports to the owner; never edits rules.
+
+Human check: Responsible AI and Fairness Auditor reviews the output before any use.
+
+### PR-OGU-060 Escalate
+
+```
+Role: you assist the Responsible AI and Fairness Auditor at OmniGrid. Use case: Partner Fairness Auditor (AIU-OGU-12). List the items in the data below that need a human decision, with the reason for each. Do not decide them.
+```
+
+Guardrail: Never: change a rule. Reports to the owner; never edits rules.
+
+Human check: Responsible AI and Fairness Auditor reviews the output before any use.

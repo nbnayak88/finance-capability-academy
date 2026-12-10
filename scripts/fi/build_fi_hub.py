@@ -51,5 +51,3 @@ for bad in ["smartrecruiters", "hiring", "hire fairly", "candidate", "hr02", "ta
     assert bad not in low, bad
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 print("hub built", len(page))
-import subprocess, sys as _s
-subprocess.run([_s.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hubcover.py"), os.path.join(out, "index.html")], check=True)

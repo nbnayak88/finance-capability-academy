@@ -26,4 +26,4 @@ The supplied diagram is a legacy MPP process reference, not verified against a s
 
 ## QA
 
-Local deterministic JS test harness covers 15 scenario paths, simulation token connector endpoints, orthogonal geometry/bounds, reset, step mode, pause/resume and speed changes. Browser rendering and external crawler support should be validated separately. Browser launch in the local container is unavailable (Chromium binary absent). See `test.mjs` for reproducible logic tests.
+Local deterministic JS test harness covers 15 scenario paths, simulation token connector endpoints, orthogonal geometry/bounds, reset, step mode, pause/resume and speed changes. Cloud-browser QA confirmed the deployed page, five diagram views, rendered logos and the automatic-clearing exception to Still open. Visual QA prompted task-marker and event-label spacing adjustments. External crawler previews and mobile-device rendering were not independently verified. See `test.mjs` for reproducible logic tests.

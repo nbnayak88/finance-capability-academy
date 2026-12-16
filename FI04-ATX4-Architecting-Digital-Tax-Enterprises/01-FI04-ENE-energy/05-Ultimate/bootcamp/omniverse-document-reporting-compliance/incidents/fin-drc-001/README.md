@@ -59,3 +59,14 @@ Maintain a controlled determination matrix: **Company Code × Registration Count
 [Open the interactive FI04 learning simulation](https://nbnayak88.github.io/finance-capability-academy/FI04-ATX4-Architecting-Digital-Tax-Enterprises/01-FI04-ENE-energy/05-Ultimate/bootcamp/omniverse-document-reporting-compliance/incidents/fin-drc-001/).
 
 **Tracking issue:** https://github.com/nbnayak88/finance-capability-academy/issues/4
+
+
+## Resources — SAP Help Portal
+
+- [Assigning Party ID Types to Companies (Mandatory)](https://help.sap.com/docs/SAP_S4HANA_CLOUD/fba518519f834ed99011786d831ee504/2af7806754514720a50467a122eb26c6.html)
+- [Electronic Invoicing for Norwegian Plants in RITA Scenarios](https://help.sap.com/docs/PRODUCTS/ee9ee0ca4c3942068ea584d2f929b5b1/fbcc5fc1f12b4a8dae208591af4cd371.html)
+- [Electronic Invoicing and Electronic Reporting via Approved Platform – France](https://help.sap.com/docs/SAP_S4HANA_CLOUD/33b132c0121c41f3b412258173d76b0d/fb2bc97097da45569889f77f812fc819.html)
+- [Determining Processes and eDocument Types – France](https://help.sap.com/docs/SAP_S4HANA_CLOUD/33b132c0121c41f3b412258173d76b0d/a467a450cc4d4d35a8139771ec6f7326.html)
+- [eDocument Cockpit – Apps Overview](https://help.sap.com/docs/SAP_S4HANA_CLOUD/33b132c0121c41f3b412258173d76b0d/d98d7da3099e44f8a291fa942b66edcd.html)
+
+Norway is a comparative RITA example, not proof of France-specific behavior.

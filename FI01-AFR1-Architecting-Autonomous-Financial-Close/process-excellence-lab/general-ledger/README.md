@@ -24,6 +24,14 @@ The supplied diagram is a legacy MPP process reference, not verified against a s
 - Original context-specific journal, balance, edit, reversal and clearing icons, dark lime-green, existing academy logo. SAP logo extracted from user-supplied reference image; platform text is retained as fallback. Logos identify the learning context, not vendor endorsement.
 - Individual platforms may cache or suppress previews. Instagram feed and YouTube generally require manually attaching an image/thumbnail to relevant content; no automatic cross-platform publishing is performed.
 
-## QA
+## Diagram-first edition (16 December 2026)
 
-Local deterministic JS test harness covers 15 scenario paths, simulation token connector endpoints, orthogonal geometry/bounds, reset, step mode, pause/resume and speed changes. Cloud-browser QA confirmed the deployed page, five diagram views, rendered logos and the automatic-clearing exception to Still open. Visual QA prompted task-marker and event-label spacing adjustments. External crawler previews and mobile-device rendering were not independently verified. See `test.mjs` for reproducible logic tests.
+The Post-exit payroll BPMN replay is the approved quality benchmark. The existing General Ledger canonical URL stays unchanged. Five process journeys now provide a full-width gradient swimlane canvas, compact scenario/status strip, actual connector token animation, contextual guided choices, visible learner-controlled decisions, chronological event history, task inspection, and zoom. No FI process is removed. The Displaying journey intentionally hides unused lanes. Links to the shared Simulation Library and existing case are retained.
+
+### BPMN downloads
+
+Each journey has an individual non-executable BPMN 2.0 interchange XML file with collaboration, participant, responsibility lanes, flow nodes, sequence flow, branch labels and BPMN-DI coordinates. Rebuild from the page's model with `python export_models.py` (requires Node.js and Python). XML is parsed and IDs, references, lane containment, geometry and DI correspondences are checked; formal external XSD/Signavio import certification has not been performed.
+
+### QA
+
+`node test.mjs` exercises 20 normal/exception/rework scenarios across all five journeys, including all five read-only enquiries, guided presets, replay, pause/resume, next-step, reset, speed, zoom, download link selection, and progress state. `python export_models.py` validates five exports and tests orthogonal routes and absence of intersections with unrelated task/event/gateway bodies. Social metadata and assets remain at the existing canonical paths. This is a visual teaching simulation, not a live SAP transaction system or executable process engine.

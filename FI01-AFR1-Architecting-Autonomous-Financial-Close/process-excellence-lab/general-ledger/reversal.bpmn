@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_GL_4" targetNamespace="https://successlabsacademy.com/bpmn/fi01/general-ledger" exporter="SuccessLabs Academy" exporterVersion="2.0">
+  <bpmn:process id="Process_GL" name="Reversing a document" isExecutable="false">
+    <bpmn:documentation>A duplicate accrual was posted in the wrong amount and must be corrected. Illustrative learning model; not executable or SAP configuration guidance.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_GL">
+      <bpmn:lane id="Lane_0" name="G/L accountant">
+        <bpmn:flowNodeRef>Node_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_clear</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_request</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Account manager">
+        <bpmn:flowNodeRef>Node_approve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_resolve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_hold</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="SAP S/4HANA">
+        <bpmn:flowNodeRef>Node_reverse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_done</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_start" name="Reversal request">
+      <bpmn:documentation>Business request starts one simulation token.</bpmn:documentation>
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Node_check" name="Check original journal">
+      <bpmn:documentation>Identify the document, source, reversal reason, posting period and whether items have been cleared.</bpmn:documentation>
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Node_clear" name="Eligible?" gatewayDirection="Diverging">
+      <bpmn:documentation>Is this FI journal eligible for reversal, with no blockers such as cleared items?</bpmn:documentation>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Node_request" name="Prepare reversal request">
+      <bpmn:documentation>Specify reversal reason and date in an open period; maintain evidence.</bpmn:documentation>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Node_approve" name="Authorised?" gatewayDirection="Diverging">
+      <bpmn:documentation>Human control: approve only after confirming policy, reason and supporting evidence.</bpmn:documentation>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_reverse" name="Reverse document">
+      <bpmn:documentation>Create the reversal and retain linkage to the original journal.</bpmn:documentation>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_done" name="Reversed">
+      <bpmn:documentation>Reversal document and original link retained.</bpmn:documentation>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Node_resolve" name="Resolve blocker or refer">
+      <bpmn:documentation>Reset clearing where authorised or refer to the source process; if not permitted, keep the request on hold.</bpmn:documentation>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Node_hold" name="On hold">
+      <bpmn:documentation>Reversal was not executed.</bpmn:documentation>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Node_start" targetRef="Node_check" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Node_check" targetRef="Node_clear" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Node_clear" targetRef="Node_request" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Node_clear" targetRef="Node_resolve" name="No">
+      <bpmn:documentation>Illustrative exception or rework path.</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Node_resolve" targetRef="Node_check" name="Recheck">
+      <bpmn:documentation>Illustrative exception or rework path.</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Node_request" targetRef="Node_approve" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Node_approve" targetRef="Node_reverse" name="Approve" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Node_approve" targetRef="Node_hold" name="Reject">
+      <bpmn:documentation>Illustrative exception or rework path.</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Node_reverse" targetRef="Node_done" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration_GL">
+    <bpmn:participant id="Pool_GL" name="OmniVerse Energy · General Ledger" processRef="Process_GL" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram_GL" name="Reversing a document">
+    <bpmndi:BPMNPlane id="Plane_GL" bpmnElement="Collaboration_GL">
+      <bpmndi:BPMNShape id="DI_Pool_GL" bpmnElement="Pool_GL" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="1200" height="390" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_0" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="1170" height="132" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_1" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="30" y="132" width="1170" height="132" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_2" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="30" y="264" width="1170" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_start" bpmnElement="Node_start">
+        <dc:Bounds x="133" y="45" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="86" y="78" width="124" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_check" bpmnElement="Node_check">
+        <dc:Bounds x="237" y="31" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_clear" bpmnElement="Node_clear">
+        <dc:Bounds x="456" y="36" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="418" y="87" width="124" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_request" bpmnElement="Node_request">
+        <dc:Bounds x="597" y="31" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_approve" bpmnElement="Node_approve">
+        <dc:Bounds x="811" y="169" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="773" y="220" width="124" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_reverse" bpmnElement="Node_reverse">
+        <dc:Bounds x="932" y="286" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_done" bpmnElement="Node_done">
+        <dc:Bounds x="1145" y="300" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1076" y="333" width="124" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_resolve" bpmnElement="Node_resolve">
+        <dc:Bounds x="597" y="164" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_hold" bpmnElement="Node_hold">
+        <dc:Bounds x="1085" y="178" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1038" y="211" width="124" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_0" bpmnElement="Flow_0">
+        <di:waypoint x="163" y="60" />
+        <di:waypoint x="237" y="60" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="373" y="60" />
+        <di:waypoint x="456" y="60" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="504" y="60" />
+        <di:waypoint x="597" y="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="522" y="36" width="96" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="480" y="84" />
+        <di:waypoint x="480" y="193" />
+        <di:waypoint x="597" y="193" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="474" y="170" width="96" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="665" y="222" />
+        <di:waypoint x="665" y="245" />
+        <di:waypoint x="305" y="245" />
+        <di:waypoint x="305" y="89" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="432" y="225" width="96" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="733" y="60" />
+        <di:waypoint x="835" y="60" />
+        <di:waypoint x="835" y="169" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="835" y="217" />
+        <di:waypoint x="835" y="315" />
+        <di:waypoint x="932" y="315" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="842" y="292" width="96" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="859" y="193" />
+        <di:waypoint x="1085" y="193" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="912" y="170" width="96" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="1068" y="315" />
+        <di:waypoint x="1145" y="315" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

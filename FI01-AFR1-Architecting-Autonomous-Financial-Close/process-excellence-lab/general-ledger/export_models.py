@@ -8,7 +8,7 @@ NS={'bpmn':'http://www.omg.org/spec/BPMN/20100524/MODEL','bpmndi':'http://www.om
 for k,v in NS.items():ET.register_namespace(k,v)
 def el(parent,prefix,tag,attrs={},text=None):
  node=ET.SubElement(parent,'{'+NS[prefix]+'}'+tag,{k:str(v) for k,v in attrs.items()});node.text=text;return node
-def size(n):return (24,24) if n['type']=='gateway' else (15,15) if n['type'] in ('start','end') else (68,29)
+def size(n):return (24,24) if n['type']=='gateway' else (15,15) if n['type'] in ('start','end') else (74,33)
 def point(n,p):
  w,h=size(n);x,y=n['x'],n['y'];return {'l':(x-w,y),'r':(x+w,y),'t':(x,y-h),'b':(x,y+h)}[p]
 def geometry(e,nodes):

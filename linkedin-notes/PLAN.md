@@ -32,8 +32,8 @@ Title banner, eight numbered boxes in two columns, key terms table, one practica
 | # | Stream | Product | Origin Story theme |
 |---|---|---|---|
 | FI01 | Architecting Autonomous Financial Close | SAP S/4HANA Finance and SAP Advanced Financial Closing | The close that looked finished |
-| FI02 | Architecting Autonomous Payables | SAP S/4HANA Accounts Payable and SAP Ariba Invoicing | The invoice that was approved once and paid twice |
-| FI03 | Architecting Intelligent Revenue Operations | SAP S/4HANA Receivables, Collections and Credit Management | The revenue was booked; the cash never came |
+| FI02 | Architecting Autonomous Payables | SAP S/4HANA Accounts Payable and SAP Ariba Invoicing | The invoice approved once and paid twice |
+| FI03 | Architecting Intelligent Revenue Operations | SAP S/4HANA Receivables, Collections and Credit Management | Revenue booked, but the cash never came |
 | FI04 | Architecting Digital Tax Enterprises | SAP Document and Reporting Compliance | The e-invoice the tax portal rejected |
 | FI05 | Architecting Autonomous Treasury Operations | SAP Treasury and Cash Management | Cash on the report, not in the bank |
 | FI06 | Architecting Enterprise Financial Planning | SAP Analytics Cloud for Planning | The plan nobody believed by March |
@@ -52,9 +52,9 @@ Title banner, eight numbered boxes in two columns, key terms table, one practica
 | Wk | Wednesday | Note |
 |---|---|---|
 | 1 | 2027-01-06 | FI01 Origin Story: The Close That Looked Finished |
-| 2 | 2027-01-13 | FI02 Origin Story: The Invoice That Was Approved Once and Paid Twice |
-| 3 | 2027-01-20 | FI03 Origin Story: The Revenue Was Booked; the Cash Never Came |
-| 4 | 2027-01-27 | FI04 Origin Story: The E-invoice the Tax Portal Rejected |
+| 2 | 2027-01-13 | FI02 Origin Story: The Invoice Approved Once and Paid Twice |
+| 3 | 2027-01-20 | FI03 Origin Story: Revenue Booked, but the Cash Never Came |
+| 4 | 2027-01-27 | FI04 Origin Story: The E-Invoice the Tax Portal Rejected |
 | 5 | 2027-02-03 | FI05 Origin Story: Cash on the Report, Not in the Bank |
 | 6 | 2027-02-10 | FI06 Origin Story: The Plan Nobody Believed by March |
 | 7 | 2027-02-17 | FI07 Origin Story: The Profitable Product That Was Losing Money |
